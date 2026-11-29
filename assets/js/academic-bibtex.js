@@ -29,7 +29,7 @@
     });
   });
 
-  // 3. Publication filtering (All, Selected, or Research Topic)
+  // 3. Publication filtering (default: Selected 4; All 15 & topic pills inline)
   const filterButtons = Array.from(document.querySelectorAll(".filter-pill[data-filter]"));
   const pubItems = Array.from(document.querySelectorAll(".pub-item"));
   const yearBlocks = Array.from(document.querySelectorAll(".pub-year-block"));
@@ -60,16 +60,27 @@
   }
 
   filterButtons.forEach((btn) => {
-    btn.addEventListener("click", () => applyFilter(btn.dataset.filter || "all"));
+    btn.addEventListener("click", () => applyFilter(btn.dataset.filter || "selected"));
   });
 
-  // Research Pillar cards jump to Publications & activate matching topic filter
+  // Clicking a Research Pillar card filters Publications & scrolls smoothly
   document.querySelectorAll(".pillar-card[data-jump-filter]").forEach((card) => {
     card.addEventListener("click", () => {
       const topic = card.dataset.jumpFilter;
       if (topic) applyFilter(topic);
       const target = document.getElementById("publications");
       if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+  });
+
+  // Internal paper links (e.g. from News) reveal hidden papers automatically
+  document.querySelectorAll("a[data-paper-jump]").forEach((link) => {
+    link.addEventListener("click", () => {
+      const id = "paper-" + link.dataset.paperJump;
+      const target = document.getElementById(id);
+      if (target && target.hidden) {
+        applyFilter("all");
+      }
     });
   });
 
@@ -99,9 +110,7 @@
       });
     });
 
-    if (lbClose) {
-      lbClose.addEventListener("click", () => dialog.close());
-    }
+    if (lbClose) lbClose.addEventListener("click", () => dialog.close());
     dialog.addEventListener("click", (e) => {
       if (e.target === dialog) dialog.close();
     });
@@ -133,7 +142,7 @@
     sections.forEach((sec) => observer.observe(sec));
   }
 
-  // 6. BibTeX clipboard copy
+  // 6. BibTeX copy
   if (navigator.clipboard && navigator.clipboard.writeText) {
     document.querySelectorAll(".bibtex").forEach((details) => {
       const button = details.querySelector(".bibtex-copy");

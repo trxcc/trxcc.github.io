@@ -13,11 +13,10 @@
     {% break %}
   {% endif %}
 {% endfor %}
-<li class="pub-item pub-card{% if paper.image %} pub-has-figure{% endif %}"
+<li class="pub-item pub-card pub-has-figure"
     id="paper-{{ paper.id }}"
     data-featured="{{ paper.featured }}"
-    data-topics="{{ paper.topics | join: ' ' }}">
-  {% if paper.image %}
+    data-topics="{{ paper.topics | join: ' ' }}"{% unless paper.featured %} hidden{% endunless %}>
   <button type="button"
           class="pub-figure-btn"
           data-lightbox-src="{{ paper.image | relative_url }}"
@@ -28,19 +27,20 @@
     <img src="{{ paper.image | relative_url }}" alt="{{ paper.image_alt | escape }}" width="{{ paper.image_width }}" height="{{ paper.image_height }}" loading="lazy" decoding="async">
     <span class="figure-zoom-hint" aria-hidden="true">Zoom</span>
   </button>
-  {% endif %}
 
   <div class="pub-body">
     <div class="pub-meta-row">
       {% if paper.badge %}
       <span class="venue-pill venue-pill-{{ paper.type }}">{{ paper.badge }}</span>
       {% endif %}
-      {% if paper.highlight %}
-      <span class="venue-pill venue-pill-highlight">{{ paper.highlight }}</span>
-      {% endif %}
       {% if paper.status %}
       <span class="venue-pill venue-pill-status">{{ paper.status }}</span>
       {% endif %}
+      {% for topic in paper.topics %}
+        {% if topic == 'agents' %}<span class="topic-dot-tag tag-agents">Self-Evolving Agents</span>{% endif %}
+        {% if topic == 'optimization' %}<span class="topic-dot-tag tag-opt">Optimization</span>{% endif %}
+        {% if topic == 'science' %}<span class="topic-dot-tag tag-science">AI4Science &amp; EDA</span>{% endif %}
+      {% endfor %}
     </div>
 
     <h4 class="pub-title">

@@ -20,23 +20,24 @@ redirect_from:
       <a href="https://www.lamda.nju.edu.cn/">LAMDA Group</a>, led by
       <a href="https://cs.nju.edu.cn/zhouzh/">Prof. Zhi-Hua Zhou</a>, and am fortunate to also work closely with
       <a href="https://yafuly.github.io/yafuly/">Dr. Yafu Li</a>.</p>
-    <p>My research focuses on <strong>LLM agents</strong> and <strong>black-box optimization</strong>,
-      with applications in <strong>AI for Science</strong> (geoscience and soil property analysis) and
-      <strong>electronic design automation</strong>.</p>
+    <p>My research focuses on <span class="kw kw-agents">self-evolving agents</span> and
+      <span class="kw kw-opt">principled optimization methods</span>, with applications in
+      <span class="kw kw-science">AI for Science</span> (geoscience and soil property analysis) and
+      <span class="kw kw-science">electronic design automation</span>.</p>
   </div>
 
   <div class="pillars-grid" aria-label="Research themes">
-    <button type="button" class="pillar-card" data-jump-filter="agents">
+    <button type="button" class="pillar-card pillar-agents" data-jump-filter="agents">
       <span class="pillar-index">01</span>
       <h3>Self-Evolving Agents</h3>
       <p>Continual adaptation and learning for LLM agents.</p>
     </button>
-    <button type="button" class="pillar-card" data-jump-filter="optimization">
+    <button type="button" class="pillar-card pillar-opt" data-jump-filter="optimization">
       <span class="pillar-index">02</span>
       <h3>Principled Optimization Methods</h3>
       <p>Black-box, meta-, and offline data-driven optimization.</p>
     </button>
-    <button type="button" class="pillar-card" data-jump-filter="science">
+    <button type="button" class="pillar-card pillar-science" data-jump-filter="science">
       <span class="pillar-index">03</span>
       <h3>AI for Science &amp; EDA</h3>
       <p>Geoscience, soil modeling, and electronic design automation.</p>
@@ -50,7 +51,7 @@ redirect_from:
       <span class="news-badge">Updates</span>
     </div>
     <ul class="timeline-list">
-      <li><time datetime="2026-11">Nov 2026</time><span>Released two new preprints on <a href="#paper-sre-deal">deployment-time agent self-evolution (SRE / DEAL)</a> and <a href="#paper-hats-metabbo">active task selection for MetaBBO (HATS)</a>.</span></li>
+      <li><time datetime="2026-11">Nov 2026</time><span>Released two new preprints on <a href="#paper-sre-deal" data-paper-jump="sre-deal">deployment-time agent self-evolution (SRE / DEAL)</a> and <a href="#paper-hats-metabbo" data-paper-jump="hats-metabbo">active task selection for MetaBBO (HATS)</a>.</span></li>
       <li><time datetime="2026-09">Sep 2026</time><span>Co-first-authored AI for Science paper accepted by <a href="https://www.nature.com/articles/s43016-026-01419-9" target="_blank" rel="noopener noreferrer">Nature Food</a>.</span></li>
       <li><time datetime="2026-04">Apr 2026</time><span><a href="https://openreview.net/forum?id=ul2qlPcb5Y" target="_blank" rel="noopener noreferrer">GenRe<sup>2</sup></a> accepted by <strong>ICML 2026</strong>.</span></li>
       <li><time datetime="2025-06">Jun 2025</time><span>Our research results were <a href="https://www.nsfc.gov.cn/p1/3381/2825/83716.html" target="_blank" rel="noopener noreferrer">reported by NSFC</a>.</span></li>
@@ -70,6 +71,15 @@ redirect_from:
   <span id="-publications" class="legacy-anchor" aria-hidden="true"></span>
   {% assign selected_papers = site.data.publications | where: "featured", true %}
   {% assign paper_years = site.data.publications | group_by: "year" | sort: "name" | reverse %}
+  {% assign agents_count = 0 %}
+  {% assign opt_count = 0 %}
+  {% assign sci_count = 0 %}
+  {% for p in site.data.publications %}
+    {% if p.topics contains "agents" %}{% assign agents_count = agents_count | plus: 1 %}{% endif %}
+    {% if p.topics contains "optimization" %}{% assign opt_count = opt_count | plus: 1 %}{% endif %}
+    {% if p.topics contains "science" %}{% assign sci_count = sci_count | plus: 1 %}{% endif %}
+  {% endfor %}
+
   <div class="section-header-row">
     <div>
       <p class="section-eyebrow">Research Output</p>
@@ -79,26 +89,27 @@ redirect_from:
   </div>
 
   <div class="pub-toolbar" role="tablist" aria-label="Filter publications">
-    <button type="button" class="filter-pill is-active" role="tab" aria-selected="true" data-filter="all">
-      All <span class="pill-count">{{ site.data.publications | size }}</span>
-    </button>
-    <button type="button" class="filter-pill" role="tab" aria-selected="false" data-filter="selected">
+    <button type="button" class="filter-pill is-active" role="tab" aria-selected="true" data-filter="selected">
       Selected <span class="pill-count">{{ selected_papers | size }}</span>
     </button>
+    <button type="button" class="filter-pill" role="tab" aria-selected="false" data-filter="all">
+      All <span class="pill-count">{{ site.data.publications | size }}</span>
+    </button>
     <button type="button" class="filter-pill" role="tab" aria-selected="false" data-filter="agents">
-      Self-Evolving Agents
+      <i class="dot dot-agents"></i>Self-Evolving Agents <span class="pill-count">{{ agents_count }}</span>
     </button>
     <button type="button" class="filter-pill" role="tab" aria-selected="false" data-filter="optimization">
-      Optimization
+      <i class="dot dot-opt"></i>Optimization <span class="pill-count">{{ opt_count }}</span>
     </button>
     <button type="button" class="filter-pill" role="tab" aria-selected="false" data-filter="science">
-      AI4Science &amp; EDA
+      <i class="dot dot-science"></i>AI4Science &amp; EDA <span class="pill-count">{{ sci_count }}</span>
     </button>
   </div>
 
   <div class="pub-years-stack">
     {% for year in paper_years %}
-    <div class="pub-year-block" data-year="{{ year.name }}">
+    {% assign featured_in_year = year.items | where: "featured", true %}
+    <div class="pub-year-block" data-year="{{ year.name }}"{% if featured_in_year.size == 0 %} hidden{% endif %}>
       <div class="year-divider">
         <h3 class="year-heading">{{ year.name }}</h3>
         <span class="year-rule" aria-hidden="true"></span>
@@ -114,7 +125,6 @@ redirect_from:
 </section>
 
 <section id="background" class="bento-section" aria-label="Background, service, and invited talks">
-  <span id="-educations" class="legacy-anchor" aria-hidden="true"></span>
   <div class="section-header-row">
     <div>
       <p class="section-eyebrow">Trajectory</p>
@@ -124,6 +134,7 @@ redirect_from:
 
   <div class="bento-grid">
     <article id="education" class="bento-card" aria-labelledby="education-heading">
+      <span id="-educations" class="legacy-anchor" aria-hidden="true"></span>
       <h3 id="education-heading" class="card-heading">Education</h3>
       <ol class="edu-timeline">
         <li>
@@ -187,40 +198,64 @@ redirect_from:
       <h2 id="honors-heading">Honors &amp; Awards</h2>
     </div>
   </div>
-  <ul class="honors-grid">
-    <li class="honor-item honor-highlight">
+  <ol class="honors-ledger">
+    <li class="ledger-row ledger-featured">
       <time datetime="2025-06">Jun 2025</time>
-      <span>Research results reported by <a href="https://www.nsfc.gov.cn/p1/3381/2825/83716.html" target="_blank" rel="noopener noreferrer">NSFC</a>.</span>
+      <div class="ledger-body">
+        <p class="ledger-title">Research results reported by <a href="https://www.nsfc.gov.cn/p1/3381/2825/83716.html" target="_blank" rel="noopener noreferrer">NSFC</a></p>
+        <p class="ledger-sub">Featured in an official research highlight by the National Natural Science Foundation of China.</p>
+      </div>
     </li>
-    <li class="honor-item honor-highlight">
+    <li class="ledger-row ledger-featured">
       <time datetime="2024-12">Dec 2024</time>
-      <span><strong>Nanjing University Top-Grade Scholarship</strong> — the university’s highest honor.</span>
+      <div class="ledger-body">
+        <p class="ledger-title">Nanjing University Top-Grade Scholarship</p>
+        <p class="ledger-sub">The highest student honor awarded by Nanjing University.</p>
+      </div>
     </li>
-    <li class="honor-item honor-highlight">
+    <li class="ledger-row ledger-featured">
       <time datetime="2024-09">Sep 2024</time>
-      <span>National Science Foundation for Undergraduates (国家自然科学基金本科生项目).</span>
+      <div class="ledger-body">
+        <p class="ledger-title">National Science Foundation for Undergraduates</p>
+        <p class="ledger-sub">国家自然科学基金本科生项目 · Funded undergraduate research grant.</p>
+      </div>
     </li>
-    <li class="honor-item">
+    <li class="ledger-row">
       <time datetime="2024-04">Apr 2024</time>
-      <span>Merit Student of Jiangsu Province.</span>
+      <div class="ledger-body">
+        <p class="ledger-title">Merit Student of Jiangsu Province</p>
+        <p class="ledger-sub">Provincial-level academic and comprehensive distinction.</p>
+      </div>
     </li>
-    <li class="honor-item">
+    <li class="ledger-row">
       <time datetime="2023-11">Nov 2023</time>
-      <span>Bailu Scholarship, Nanjing University.</span>
+      <div class="ledger-body">
+        <p class="ledger-title">Bailu Scholarship</p>
+        <p class="ledger-sub">Nanjing University.</p>
+      </div>
     </li>
-    <li class="honor-item">
+    <li class="ledger-row">
       <time datetime="2023-07">Jul 2023</time>
-      <span>Pacemaker to Outstanding Students, Nanjing University.</span>
+      <div class="ledger-body">
+        <p class="ledger-title">Pacemaker to Outstanding Students</p>
+        <p class="ledger-sub">Nanjing University.</p>
+      </div>
     </li>
-    <li class="honor-item">
+    <li class="ledger-row">
       <time datetime="2023-05">May 2023</time>
-      <span>One Hundred Outstanding Youths of Qixia District, Communist Youth League of Qixia District.</span>
+      <div class="ledger-body">
+        <p class="ledger-title">One Hundred Outstanding Youths of Qixia District</p>
+        <p class="ledger-sub">Communist Youth League of Qixia District, Nanjing.</p>
+      </div>
     </li>
-    <li class="honor-item">
+    <li class="ledger-row">
       <time datetime="2022-11">Nov 2022</time>
-      <span>Second Prize Nationwide in the <a href="http://www.mcm.edu.cn/" target="_blank" rel="noopener noreferrer">National University Mathematical Modeling Competition</a>.</span>
+      <div class="ledger-body">
+        <p class="ledger-title">Second Prize Nationwide · <a href="http://www.mcm.edu.cn/" target="_blank" rel="noopener noreferrer">CUMCM</a></p>
+        <p class="ledger-sub">National University Mathematical Modeling Competition.</p>
+      </div>
     </li>
-  </ul>
+  </ol>
 </section>
 
 <section id="miscellaneous" class="beyond-section" aria-labelledby="miscellaneous-heading">
@@ -234,7 +269,7 @@ redirect_from:
     </div>
     <div class="visitor-map-box" aria-label="Visitor map">
       <div class="visitor-map">
-        <script type="text/javascript" id="clustrmaps" src="https://clustrmaps.com/map_v2.js?d=5yfauFD3He7e5eUfjK92_4cq7sJHjoAJIS6eoVMNLWo&amp;cl=ffffff&amp;w=a"></script>
+        <script async type="text/javascript" id="clustrmaps" src="https://clustrmaps.com/map_v2.js?d=5yfauFD3He7e5eUfjK92_4cq7sJHjoAJIS6eoVMNLWo&amp;cl=ffffff&amp;w=a"></script>
       </div>
     </div>
   </div>
@@ -242,5 +277,5 @@ redirect_from:
 
 <footer class="site-footer">
   <span>&copy; Rong-Xi Tan · Nanjing University</span>
-  <a href="#about-me">Back to top ↑</a>
+  <a href="#about-me">Back to top &uarr;</a>
 </footer>

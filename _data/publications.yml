@@ -16,7 +16,7 @@
   year: 2026
   featured: true
   topics: ["agents"]
-  badge: "Preprint '26"
+  badge: "Preprint"
   image: "/images/publications/sre-deal.png"
   image_alt: "Deployment-time self-evolution from a stream of user tasks with single-feedback evaluation and Self-Rewarded Exploration (SRE) on DEAL."
   image_width: 1333
@@ -38,9 +38,9 @@
   venue: "arXiv preprint"
   arxiv: "" # TODO: fill arXiv ID once live
   year: 2026
-  featured: true
+  featured: false
   topics: ["optimization"]
-  badge: "Preprint '26"
+  badge: "Preprint"
   image: "/images/publications/hats-metabbo.png"
   image_alt: "Utility-aware data generation framework for MetaBBO and the bi-level Hierarchical Active Task Selection (HATS) curriculum."
   image_width: 1330
@@ -58,9 +58,9 @@
   venue: "arXiv preprint"
   arxiv: "2610.12183"
   year: 2026
-  featured: true
+  featured: false
   topics: ["agents", "optimization"]
-  badge: "arXiv '26"
+  badge: "arXiv"
   image: "/images/publications/agentic-bbo-bench.png"
   image_alt: "Traditional Bayesian optimization follows a fixed loop; Agentic BBO uses an LLM agent to analyze task information and history, plan, and use tools before proposing candidates."
   image_width: 1191
@@ -86,7 +86,7 @@
   pages: "869–877"
   featured: true
   topics: ["science"]
-  badge: "Nature Food '26"
+  badge: "Nature Food"
   image: "/images/publications/phosphorus-efficiency.png"
   image_alt: "Maps of phosphorus use efficiency for maize, rice and wheat, and the relative importance of its drivers."
   image_width: 1200
@@ -111,9 +111,9 @@
   series: PMLR
   volume: "306"
   pages: "16875–16909"
-  featured: true
+  featured: false
   topics: ["agents", "optimization"]
-  badge: "ICML '26"
+  badge: "ICML"
   image: "/images/publications/genre2.png"
   image_alt: "GenRe² contrasts token-level losses with a sequence-level reinforcement learning reward for numerical regression."
   image_width: 732
@@ -135,9 +135,9 @@
   venue: "IEEE Transactions on Evolutionary Computation"
   year: 2026
   status: "in press"
-  featured: true
+  featured: false
   topics: ["optimization", "science"]
-  badge: "IEEE TEVC '26"
+  badge: "IEEE TEVC"
   image: "/images/publications/bboplace-bench.png"
   image_alt: "BBOPlace-Bench connects problem formulations, black-box optimizers and chip-layout evaluation in a modular benchmark."
   image_width: 1022
@@ -148,37 +148,6 @@
       url: "https://arxiv.org/abs/2510.23472"
     - label: Code
       url: "https://github.com/lamda-bbo/BBOPlace-Bench"
-
-- id: universal-bbo
-  citekey: tan2025towards
-  title: "Towards Universal Offline Black-Box Optimization via Learning Language Model Embeddings"
-  authors: ["Rong-Xi Tan", "Ming Chen", "Ke Xue", "Yao Wang", "Yaoyuan Wang", "Sheng Fu", "Chao Qian"]
-  equal_contributors: 2
-  type: conference
-  venue: "Proceedings of the 42nd International Conference on Machine Learning"
-  acronym: ICML
-  year: 2025
-  address: "Vancouver, Canada"
-  series: PMLR
-  volume: "267"
-  pages: "58499–58544"
-  featured: true
-  topics: ["optimization"]
-  badge: "ICML '25"
-  highlight: "Workshop Oral"
-  image: "/images/publications/universal-bbo.png"
-  image_alt: "UniSO converts heterogeneous optimization tasks to strings, trains a universal regressor, and searches with a black-box optimizer."
-  image_width: 722
-  image_height: 360
-  figure_url: "https://arxiv.org/pdf/2506.07109#page=3"
-  notes:
-    - "**Oral presentation**, [Foundation Models in the Wild Workshop at ICLR 2025](https://fm-wild-community.github.io/)."
-    - "Also featured in [GECCO 2026 Companion, Hot off the Press](https://dl.acm.org/doi/10.1145/3795101.3814642), pp. 85–86."
-  links:
-    - label: Paper
-      url: "https://openreview.net/forum?id=NOV32X1Rq3"
-    - label: Code
-      url: "https://github.com/lamda-bbo/universal-offline-bbo"
 
 - id: agentic-hdbo
   citekey: gao2026agentic
@@ -191,7 +160,12 @@
   year: 2026
   featured: false
   topics: ["agents", "optimization"]
-  badge: "arXiv '26"
+  badge: "arXiv"
+  image: "/images/publications/agentic-hdbo.png"
+  image_alt: "HERA conducts high-dimensional Bayesian optimization as an iterative hypothesis- and evidence-guided research loop."
+  image_width: 1119
+  image_height: 641
+  figure_url: "https://arxiv.org/pdf/2609.34281#page=2"
   links:
     - label: Paper
       url: "https://arxiv.org/abs/2609.34281"
@@ -208,7 +182,12 @@
   year: 2026
   featured: false
   topics: ["agents"]
-  badge: "arXiv '26"
+  badge: "arXiv"
+  image: "/images/publications/critic-learning.png"
+  image_alt: "Value Flattening across training steps comparing Monte Carlo values against PPO critic predictions on DAPO-Math-17k."
+  image_width: 1200
+  image_height: 1018
+  figure_url: "https://arxiv.org/pdf/2609.18708#page=2"
   links:
     - label: Paper
       url: "https://arxiv.org/abs/2609.18708"
@@ -225,7 +204,12 @@
   year: 2026
   featured: false
   topics: ["optimization"]
-  badge: "arXiv '26"
+  badge: "arXiv"
+  image: "/images/publications/rethinking-learnability.png"
+  image_alt: "Motivating comparison of constructed optimization trajectories and generated paths on the negated Branin function."
+  image_width: 1200
+  image_height: 524
+  figure_url: "https://arxiv.org/pdf/2609.01493#page=24"
   links:
     - label: Paper
       url: "https://arxiv.org/abs/2609.01493"
@@ -240,7 +224,12 @@
   year: 2026
   featured: false
   topics: ["optimization"]
-  badge: "arXiv '26"
+  badge: "arXiv"
+  image: "/images/publications/learnability-ranking.png"
+  image_alt: "Landscape analysis on the Branin function illustrating offline data distribution and ranking error surfaces."
+  image_width: 1200
+  image_height: 357
+  figure_url: "https://arxiv.org/pdf/2603.04000#page=11"
   links:
     - label: Paper
       url: "https://arxiv.org/abs/2603.04000"
@@ -257,10 +246,45 @@
   article_number: "e70748"
   featured: false
   topics: ["science"]
-  badge: "GCB '26"
+  badge: "Global Change Biology"
+  image: "/images/publications/wetland-methane.png"
+  image_alt: "Global distribution, model prediction accuracy, and temperature response of wetland methane emission temperature dependence."
+  image_width: 1200
+  image_height: 417
+  figure_url: "https://onlinelibrary.wiley.com/doi/10.1111/gcb.70748"
   links:
     - label: Paper
       url: "https://onlinelibrary.wiley.com/doi/10.1111/gcb.70748"
+
+- id: universal-bbo
+  citekey: tan2025towards
+  title: "Towards Universal Offline Black-Box Optimization via Learning Language Model Embeddings"
+  authors: ["Rong-Xi Tan", "Ming Chen", "Ke Xue", "Yao Wang", "Yaoyuan Wang", "Sheng Fu", "Chao Qian"]
+  equal_contributors: 2
+  type: conference
+  venue: "Proceedings of the 42nd International Conference on Machine Learning"
+  acronym: ICML
+  year: 2025
+  address: "Vancouver, Canada"
+  series: PMLR
+  volume: "267"
+  pages: "58499–58544"
+  featured: true
+  topics: ["optimization"]
+  badge: "ICML"
+  image: "/images/publications/universal-bbo.png"
+  image_alt: "UniSO converts heterogeneous optimization tasks to strings, trains a universal regressor, and searches with a black-box optimizer."
+  image_width: 722
+  image_height: 360
+  figure_url: "https://arxiv.org/pdf/2506.07109#page=3"
+  notes:
+    - "Also presented as an **Oral** at the [Foundation Models in the Wild Workshop at ICLR 2025](https://fm-wild-community.github.io/)."
+    - "Also featured in [GECCO 2026 Companion, Hot off the Press](https://dl.acm.org/doi/10.1145/3795101.3814642), pp. 85–86."
+  links:
+    - label: Paper
+      url: "https://openreview.net/forum?id=NOV32X1Rq3"
+    - label: Code
+      url: "https://github.com/lamda-bbo/universal-offline-bbo"
 
 - id: offline-ram
   citekey: tan2025offline
@@ -273,7 +297,7 @@
   address: "Singapore"
   featured: true
   topics: ["optimization"]
-  badge: "ICLR '25"
+  badge: "ICLR"
   image: "/images/publications/offline-ram.png"
   image_alt: "Offline-RaM compares regression-based and order-preserving surrogate models for finding high-quality designs."
   image_width: 876
@@ -300,7 +324,12 @@
   pages: "55595–55624"
   featured: false
   topics: ["optimization"]
-  badge: "ICML '24"
+  badge: "ICML"
+  image: "/images/publications/offline-moo.png"
+  image_alt: "Overview of Offline-MOO benchmark tasks, learning methods, and evaluation protocols."
+  image_width: 645
+  image_height: 1059
+  figure_url: "https://arxiv.org/pdf/2406.03722#page=2"
   links:
     - label: Paper
       url: "https://arxiv.org/abs/2406.03722"
@@ -321,7 +350,12 @@
   article_number: "e2401916121"
   featured: false
   topics: ["science"]
-  badge: "PNAS '24"
+  badge: "PNAS"
+  image: "/images/publications/soil-carbon.png"
+  image_alt: "Distributions of microbial necromass biomarkers (MurA and GlcN) across ecosystems in soil organic carbon estimation."
+  image_width: 1200
+  image_height: 584
+  figure_url: "https://www.pnas.org/doi/10.1073/pnas.2401916121"
   links:
     - label: Paper
       url: "https://www.pnas.org/doi/10.1073/pnas.2401916121"
