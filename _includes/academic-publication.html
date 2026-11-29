@@ -6,23 +6,66 @@
     {% if author == 'Rong-Xi Tan' %}{% assign show_equal_contribution = true %}{% endif %}
   {% endfor %}
 {% endif %}
-<li class="publication{% if paper.image %} publication-with-figure{% endif %}{% if paper.featured %} publication-featured{% endif %}" id="paper-{{ paper.id }}">
-  {% if paper.image %}
-  <a class="paper-figure" href="{{ paper.figure_url }}" aria-label="View the figure from {{ paper_title | escape }}">
-    <img src="{{ paper.image | relative_url }}" alt="{{ paper.image_alt | escape }}" width="{{ paper.image_width }}" height="{{ paper.image_height }}" loading="lazy" decoding="async">
-  </a>
+{% assign primary_url = '' %}
+{% for link in paper.links %}
+  {% if link.label == 'Paper' and link.url != '' and link.url != nil %}
+    {% assign primary_url = link.url %}
+    {% break %}
   {% endif %}
-  <div class="paper-content">
-    <h4><a href="{{ paper.links.first.url }}">{{ paper_title }}</a></h4>
-    <p class="authors">{% for author in paper.authors %}{% if author == 'Rong-Xi Tan' %}<strong>{{ author }}</strong>{% else %}{{ author }}{% endif %}{% if show_equal_contribution and forloop.index <= paper.equal_contributors %}<sup>*</sup>{% endif %}{% unless forloop.last %}{% if forloop.rindex == 2 %}, and {% else %}, {% endif %}{% endunless %}{% endfor %}.</p>
-    <p class="venue"><em>{{ paper.venue }}{% if paper.acronym %} ({{ paper.acronym }}){% endif %}{% if paper.arxiv %} {{ paper.arxiv }}{% endif %}</em>{% if paper.volume %}, <span class="citation-location">{% if paper.series %}{{ paper.series }} {% endif %}{{ paper.volume }}{% if paper.issue %}({{ paper.issue }}){% endif %}{% if paper.pages %}: {{ paper.pages }}{% elsif paper.article_number %}: {{ paper.article_number }}{% endif %}</span>{% endif %}, {{ paper.year }}{% if paper.status %}, {{ paper.status }}{% endif %}.</p>
-    <div class="paper-links" aria-label="Resources for {{ paper_title | escape }}">
-      {% for link in paper.links %}<a href="{{ link.url }}">[{{ link.label | downcase }}]</a>{% endfor %}
+{% endfor %}
+<li class="pub-item pub-card{% if paper.image %} pub-has-figure{% endif %}"
+    id="paper-{{ paper.id }}"
+    data-featured="{{ paper.featured }}"
+    data-topics="{{ paper.topics | join: ' ' }}">
+  {% if paper.image %}
+  <button type="button"
+          class="pub-figure-btn"
+          data-lightbox-src="{{ paper.image | relative_url }}"
+          data-lightbox-alt="{{ paper.image_alt | escape }}"
+          data-lightbox-title="{{ paper_title | escape }}"
+          data-lightbox-url="{{ paper.figure_url | default: '' | escape }}"
+          aria-label="Inspect figure from {{ paper_title | escape }}">
+    <img src="{{ paper.image | relative_url }}" alt="{{ paper.image_alt | escape }}" width="{{ paper.image_width }}" height="{{ paper.image_height }}" loading="lazy" decoding="async">
+    <span class="figure-zoom-hint" aria-hidden="true">Zoom</span>
+  </button>
+  {% endif %}
+
+  <div class="pub-body">
+    <div class="pub-meta-row">
+      {% if paper.badge %}
+      <span class="venue-pill venue-pill-{{ paper.type }}">{{ paper.badge }}</span>
+      {% endif %}
+      {% if paper.highlight %}
+      <span class="venue-pill venue-pill-highlight">{{ paper.highlight }}</span>
+      {% endif %}
+      {% if paper.status %}
+      <span class="venue-pill venue-pill-status">{{ paper.status }}</span>
+      {% endif %}
+    </div>
+
+    <h4 class="pub-title">
+      {% if primary_url != '' %}
+        <a href="{{ primary_url }}" target="_blank" rel="noopener noreferrer">{{ paper_title }}</a>
+      {% else %}
+        <span>{{ paper_title }}</span>
+      {% endif %}
+    </h4>
+
+    <p class="pub-authors">{% for author in paper.authors %}{% if author == 'Rong-Xi Tan' %}<strong>{{ author }}</strong>{% else %}{{ author }}{% endif %}{% if show_equal_contribution and forloop.index <= paper.equal_contributors %}<sup>*</sup>{% endif %}{% unless forloop.last %}{% if forloop.rindex == 2 %}, and {% else %}, {% endif %}{% endunless %}{% endfor %}.</p>
+
+    <p class="pub-venue"><em>{{ paper.venue }}{% if paper.acronym %} ({{ paper.acronym }}){% endif %}{% if paper.arxiv and paper.arxiv != '' %} {{ paper.arxiv }}{% endif %}</em>{% if paper.volume %}, <span class="citation-location">{% if paper.series %}{{ paper.series }} {% endif %}{{ paper.volume }}{% if paper.issue %}({{ paper.issue }}){% endif %}{% if paper.pages %}: {{ paper.pages }}{% elsif paper.article_number %}: {{ paper.article_number }}{% endif %}</span>{% endif %}, {{ paper.year }}{% if paper.status %}, {{ paper.status }}{% endif %}.</p>
+
+    <div class="pub-actions" aria-label="Resources for {{ paper_title | escape }}">
+      {% for link in paper.links %}
+        {% if link.url != '' and link.url != nil %}
+          <a class="pub-btn" href="{{ link.url }}" target="_blank" rel="noopener noreferrer">{{ link.label }}</a>
+        {% endif %}
+      {% endfor %}
       <details class="bibtex">
-        <summary aria-label="BibTeX for {{ paper_title | escape }}">[bib]</summary>
+        <summary class="pub-btn pub-btn-bib" aria-label="BibTeX for {{ paper_title | escape }}">BibTeX</summary>
         <div class="bibtex-panel">
           <div class="bibtex-toolbar">
-            <span>BibTeX</span>
+            <span class="bibtex-label">BibTeX Citation</span>
             <button type="button" class="bibtex-copy" hidden>Copy</button>
             <a href="{{ '/files/bibtex/' | append: paper.id | append: '.bib' | relative_url }}" download>Download .bib</a>
           </div>
@@ -32,6 +75,9 @@
         </div>
       </details>
     </div>
-    {% for note in paper.notes %}<div class="publication-note">{{ note | markdownify }}</div>{% endfor %}
+
+    {% for note in paper.notes %}
+      <div class="pub-note">{{ note | markdownify }}</div>
+    {% endfor %}
   </div>
 </li>

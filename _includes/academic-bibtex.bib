@@ -34,7 +34,7 @@
 {%- if citation.type == 'conference' %}
   booktitle={{ left_brace }}{{ citation.venue }}{% if citation.acronym %} ({{ citation.acronym }}){% endif %}{{ right_brace }},
 {%- elsif citation.type == 'preprint' %}
-  journal={{ left_brace }}arXiv:{{ citation.arxiv }}{{ right_brace }},
+  journal={{ left_brace }}{% if citation.arxiv and citation.arxiv != '' %}arXiv:{{ citation.arxiv }}{% else %}arXiv preprint{% endif %}{{ right_brace }},
 {%- elsif citation.type == 'journal' %}
   journal={{ left_brace }}{{ citation.venue }}{{ right_brace }},
 {%- endif %}

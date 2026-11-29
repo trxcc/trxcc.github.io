@@ -4,6 +4,51 @@
 # Never use placeholder page ranges. Protect only proper names in BibTeX.
 # Citekeys also feed the inline and downloadable BibTeX through one template.
 # Sources and figure provenance: docs/publications-sources.md (per-record check dates).
+
+- id: sre-deal
+  citekey: tan2026agent
+  title: "Agent Learning from Single-Feedback Deployment Experience"
+  authors: ["Rong-Xi Tan", "Yizhuo Li", "Wenjie Wang", "Xiaoye Qu", "Qiwei Chen", "Tong Zhu", "Yun Luo", "Zhi Wang", "Chao Qian", "Yu Cheng", "Yang Yang", "Yafu Li"]
+  equal_contributors: 3
+  type: preprint
+  venue: "arXiv preprint"
+  arxiv: "" # TODO: fill arXiv ID once live
+  year: 2026
+  featured: true
+  topics: ["agents"]
+  badge: "Preprint '26"
+  image: "/images/publications/sre-deal.png"
+  image_alt: "Deployment-time self-evolution from a stream of user tasks with single-feedback evaluation and Self-Rewarded Exploration (SRE) on DEAL."
+  image_width: 1333
+  image_height: 549
+  links:
+    - label: Paper
+      url: "" # TODO: fill arXiv URL once live
+    - label: Code
+      url: "https://github.com/trxcc/SRE"
+    - label: Models
+      url: "https://huggingface.co/collections/trxcc2002/sre-deal"
+
+- id: hats-metabbo
+  citekey: tan2026principled
+  title: "Principled Data Generation for MetaBBO via Active Task Selection"
+  bib_protected_terms: ["MetaBBO"]
+  authors: ["Rong-Xi Tan", "Jia-Ting Li", "Ming Chen", "Ke Xue", "Chao Qian"]
+  type: preprint
+  venue: "arXiv preprint"
+  arxiv: "" # TODO: fill arXiv ID once live
+  year: 2026
+  featured: true
+  topics: ["optimization"]
+  badge: "Preprint '26"
+  image: "/images/publications/hats-metabbo.png"
+  image_alt: "Utility-aware data generation framework for MetaBBO and the bi-level Hierarchical Active Task Selection (HATS) curriculum."
+  image_width: 1330
+  image_height: 388
+  links:
+    - label: Paper
+      url: "" # TODO: fill arXiv URL once live
+
 - id: agentic-bbo-bench
   citekey: chen2026closer
   title: "A Closer Look at Agentic BBO: Benchmarking LLM Agents for Black-Box Optimization"
@@ -14,6 +59,8 @@
   arxiv: "2610.12183"
   year: 2026
   featured: true
+  topics: ["agents", "optimization"]
+  badge: "arXiv '26"
   image: "/images/publications/agentic-bbo-bench.png"
   image_alt: "Traditional Bayesian optimization follows a fixed loop; Agentic BBO uses an LLM agent to analyze task information and history, plan, and use tools before proposing candidates."
   image_width: 1191
@@ -38,6 +85,8 @@
   issue: "9"
   pages: "869–877"
   featured: true
+  topics: ["science"]
+  badge: "Nature Food '26"
   image: "/images/publications/phosphorus-efficiency.png"
   image_alt: "Maps of phosphorus use efficiency for maize, rice and wheat, and the relative importance of its drivers."
   image_width: 1200
@@ -63,6 +112,8 @@
   volume: "306"
   pages: "16875–16909"
   featured: true
+  topics: ["agents", "optimization"]
+  badge: "ICML '26"
   image: "/images/publications/genre2.png"
   image_alt: "GenRe² contrasts token-level losses with a sequence-level reinforcement learning reward for numerical regression."
   image_width: 732
@@ -85,6 +136,8 @@
   year: 2026
   status: "in press"
   featured: true
+  topics: ["optimization", "science"]
+  badge: "IEEE TEVC '26"
   image: "/images/publications/bboplace-bench.png"
   image_alt: "BBOPlace-Bench connects problem formulations, black-box optimizers and chip-layout evaluation in a modular benchmark."
   image_width: 1022
@@ -110,6 +163,9 @@
   volume: "267"
   pages: "58499–58544"
   featured: true
+  topics: ["optimization"]
+  badge: "ICML '25"
+  highlight: "Workshop Oral"
   image: "/images/publications/universal-bbo.png"
   image_alt: "UniSO converts heterogeneous optimization tasks to strings, trains a universal regressor, and searches with a black-box optimizer."
   image_width: 722
@@ -134,6 +190,8 @@
   arxiv: "2609.34281"
   year: 2026
   featured: false
+  topics: ["agents", "optimization"]
+  badge: "arXiv '26"
   links:
     - label: Paper
       url: "https://arxiv.org/abs/2609.34281"
@@ -149,6 +207,8 @@
   arxiv: "2609.18708"
   year: 2026
   featured: false
+  topics: ["agents"]
+  badge: "arXiv '26"
   links:
     - label: Paper
       url: "https://arxiv.org/abs/2609.18708"
@@ -164,6 +224,8 @@
   arxiv: "2609.01493"
   year: 2026
   featured: false
+  topics: ["optimization"]
+  badge: "arXiv '26"
   links:
     - label: Paper
       url: "https://arxiv.org/abs/2609.01493"
@@ -177,6 +239,8 @@
   arxiv: "2603.04000"
   year: 2026
   featured: false
+  topics: ["optimization"]
+  badge: "arXiv '26"
   links:
     - label: Paper
       url: "https://arxiv.org/abs/2603.04000"
@@ -192,6 +256,8 @@
   issue: "2"
   article_number: "e70748"
   featured: false
+  topics: ["science"]
+  badge: "GCB '26"
   links:
     - label: Paper
       url: "https://onlinelibrary.wiley.com/doi/10.1111/gcb.70748"
@@ -206,6 +272,8 @@
   year: 2025
   address: "Singapore"
   featured: true
+  topics: ["optimization"]
+  badge: "ICLR '25"
   image: "/images/publications/offline-ram.png"
   image_alt: "Offline-RaM compares regression-based and order-preserving surrogate models for finding high-quality designs."
   image_width: 876
@@ -231,6 +299,8 @@
   volume: "235"
   pages: "55595–55624"
   featured: false
+  topics: ["optimization"]
+  badge: "ICML '24"
   links:
     - label: Paper
       url: "https://arxiv.org/abs/2406.03722"
@@ -250,6 +320,8 @@
   issue: "35"
   article_number: "e2401916121"
   featured: false
+  topics: ["science"]
+  badge: "PNAS '24"
   links:
     - label: Paper
       url: "https://www.pnas.org/doi/10.1073/pnas.2401916121"
