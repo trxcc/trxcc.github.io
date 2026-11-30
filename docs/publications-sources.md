@@ -19,8 +19,8 @@ On 9 October 2026, added AgenticBBO-Bench to Selected work and moved Offline MOO
 
 | Work | Authoritative record | Notes |
 | --- | --- | --- |
-| Agent Learning from Single-Feedback Deployment Experience (SRE / DEAL) | Author manuscript (`arXiv:submit/8431130`, 26 Nov 2026), [code](https://github.com/trxcc/SRE), [models](https://huggingface.co/collections/trxcc2002/sre-deal) | Added 29 November 2026. Twelve authors; first three contribute equally. Paper/arXiv link intentionally left blank pending arXiv publication. |
-| Principled Data Generation for MetaBBO via Active Task Selection (HATS) | Author manuscript (`arXiv:submit/8432340`, 26 Nov 2026) | Added 29 November 2026. Five authors; stars on Ke Xue and Chao Qian denote corresponding authors, not equal contribution. Paper/arXiv link intentionally left blank pending arXiv publication. |
+| Agent Learning from Single-Feedback Deployment Experience (SRE / DEAL) | [arXiv](https://arxiv.org/abs/2611.35765), [code](https://github.com/trxcc/SRE), [models](https://huggingface.co/collections/trxcc2002/sre-deal) | Updated 30 November 2026 with arXiv:2611.35765 (cs.CL). Twelve authors; first three contribute equally. |
+| Principled Data Generation for MetaBBO via Active Task Selection (HATS) | [arXiv](https://arxiv.org/abs/2611.36019) | Updated 30 November 2026 with arXiv:2611.36019 (cs.LG). Five authors; stars on Ke Xue and Chao Qian denote corresponding authors, not equal contribution. |
 | AgenticBBO-Bench | [arXiv](https://arxiv.org/abs/2610.12183), [author manuscript](https://arxiv.org/pdf/2610.12183), [code](https://github.com/lamda-bbo/agentic-bbo) | Checked 9 October 2026. Preprint submitted 8 October 2026; eleven authors in manuscript order. The stars on Ke Xue and Chao Qian denote corresponding authors, not equal contribution. No co-first markers are displayed. Keep the user-supplied PDF destination for [paper]. |
 | Phosphorus use efficiency | [Nature Food](https://www.nature.com/articles/s43016-026-01419-9), [publisher-deposited Crossref metadata](https://api.crossref.org/works/10.1038/s43016-026-01419-9) | 2026, 7(9): 869–877. Published 1 September 2026. First three authors contribute equally. |
 | GenRe² | [PMLR](https://proceedings.mlr.press/v306/chen26ec.html), [author manuscript](https://arxiv.org/abs/2512.06533) | ICML 2026, PMLR 306: 16875–16909. Keep the requested OpenReview and Code links. |
@@ -60,8 +60,8 @@ Nature Food now also links to the user-specified [Soil-PUE repository](https://g
 
 These are figures from the author's papers, not generated artwork. They link back to the original figure or manuscript page.
 
-- `images/publications/sre-deal.png`: complete Figure 1 (without its caption) from page 3 of the author manuscript (`arXiv:submit/8431130`), rendered at 240 dpi and tight-cropped; output 1333 × 549 pixels.
-- `images/publications/hats-metabbo.png`: complete Figure 1 (without its caption) from page 2 of the author manuscript (`arXiv:submit/8432340`), rendered at 240 dpi and tight-cropped; output 1330 × 388 pixels.
+- `images/publications/sre-deal.png`: complete Figure 1 (without its caption) from page 3 of the [author manuscript](https://arxiv.org/pdf/2611.35765), rendered at 240 dpi and tight-cropped; output 1333 × 549 pixels.
+- `images/publications/hats-metabbo.png`: complete Figure 1 (without its caption) from page 2 of the [author manuscript](https://arxiv.org/pdf/2611.36019), rendered at 240 dpi and tight-cropped; output 1330 × 388 pixels.
 - `images/publications/agentic-bbo-bench.png`: complete Figure 2 (without its caption) from page 4 of the [author manuscript](https://arxiv.org/pdf/2610.12183), rendered at 216 dpi. Crop bounds in PDF points, measured from the top left: (108, 82)–(505, 287); output 1191 × 615 pixels.
 - `images/publications/phosphorus-efficiency.png`: complete [Figure 1](https://www.nature.com/articles/s43016-026-01419-9/figures/1), downloaded from the publisher's image CDN without alteration.
 - `images/publications/genre2.png`: Figure 2 from page 4 of the [author manuscript](https://arxiv.org/pdf/2512.06533), rendered at 220 dpi with only the figure region included.

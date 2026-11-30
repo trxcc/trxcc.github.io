@@ -12,18 +12,19 @@
   equal_contributors: 3
   type: preprint
   venue: "arXiv preprint"
-  arxiv: "" # TODO: fill arXiv ID once live
+  arxiv: "2611.35765"
   year: 2026
   featured: true
   topics: ["agents"]
-  badge: "Preprint"
+  badge: "arXiv"
   image: "/images/publications/sre-deal.png"
   image_alt: "Deployment-time self-evolution from a stream of user tasks with single-feedback evaluation and Self-Rewarded Exploration (SRE) on DEAL."
   image_width: 1333
   image_height: 549
+  figure_url: "https://arxiv.org/pdf/2611.35765#page=3"
   links:
     - label: Paper
-      url: "" # TODO: fill arXiv URL once live
+      url: "https://arxiv.org/abs/2611.35765"
     - label: Code
       url: "https://github.com/trxcc/SRE"
     - label: Models
@@ -36,18 +37,19 @@
   authors: ["Rong-Xi Tan", "Jia-Ting Li", "Ming Chen", "Ke Xue", "Chao Qian"]
   type: preprint
   venue: "arXiv preprint"
-  arxiv: "" # TODO: fill arXiv ID once live
+  arxiv: "2611.36019"
   year: 2026
   featured: false
   topics: ["optimization"]
-  badge: "Preprint"
+  badge: "arXiv"
   image: "/images/publications/hats-metabbo.png"
   image_alt: "Utility-aware data generation framework for MetaBBO and the bi-level Hierarchical Active Task Selection (HATS) curriculum."
   image_width: 1330
   image_height: 388
+  figure_url: "https://arxiv.org/pdf/2611.36019#page=2"
   links:
     - label: Paper
-      url: "" # TODO: fill arXiv URL once live
+      url: "https://arxiv.org/abs/2611.36019"
 
 - id: agentic-bbo-bench
   citekey: chen2026closer
