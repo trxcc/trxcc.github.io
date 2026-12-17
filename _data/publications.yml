@@ -62,7 +62,7 @@
   acronym: ICLR
   arxiv: "2610.12183"
   year: 2027
-  featured: false
+  featured: true
   topics: ["agents", "optimization"]
   badge: "ICLR"
   image: "/images/publications/agentic-bbo-bench.png"

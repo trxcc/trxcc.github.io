@@ -51,7 +51,7 @@ redirect_from:
       <span class="news-badge">Updates</span>
     </div>
     <ul class="timeline-list">
-      <li><time datetime="2026-12">Dec 2026</time><span>Three papers accepted by <strong>ICLR 2027</strong> on <a href="#paper-hats-metabbo" data-paper-jump="hats-metabbo">HATS</a>, <a href="#paper-critic-learning" data-paper-jump="critic-learning">value flattening in PPO critics</a>, and <a href="#paper-agentic-bbo-bench" data-paper-jump="agentic-bbo-bench">agentic BBO</a>.</span></li>
+      <li><time datetime="2026-12">Dec 2026</time><span>Three papers accepted by <strong>ICLR 2027</strong>.</span></li>
       <li><time datetime="2026-11">Nov 2026</time><span>Released two new preprints on <a href="#paper-sre-deal" data-paper-jump="sre-deal">deployment-time agent self-evolution (SRE / DEAL)</a> and <a href="#paper-hats-metabbo" data-paper-jump="hats-metabbo">active task selection for MetaBBO (HATS)</a>.</span></li>
       <li><time datetime="2026-09">Sep 2026</time><span>Co-first-authored AI for Science paper accepted by <a href="https://www.nature.com/articles/s43016-026-01419-9" target="_blank" rel="noopener noreferrer">Nature Food</a>.</span></li>
       <li><time datetime="2026-04">Apr 2026</time><span><a href="https://openreview.net/forum?id=ul2qlPcb5Y" target="_blank" rel="noopener noreferrer">GenRe<sup>2</sup></a> accepted by <strong>ICML 2026</strong>.</span></li>
