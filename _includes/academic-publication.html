@@ -53,7 +53,7 @@
 
     <p class="pub-authors">{% for author in paper.authors %}{% if author == 'Rong-Xi Tan' %}<strong>{{ author }}</strong>{% else %}{{ author }}{% endif %}{% if show_equal_contribution and forloop.index <= paper.equal_contributors %}<sup>*</sup>{% endif %}{% unless forloop.last %}{% if forloop.rindex == 2 %}, and {% else %}, {% endif %}{% endunless %}{% endfor %}.</p>
 
-    <p class="pub-venue"><em>{{ paper.venue }}{% if paper.acronym %} ({{ paper.acronym }}){% endif %}{% if paper.arxiv and paper.arxiv != '' %} {{ paper.arxiv }}{% endif %}</em>{% if paper.volume %}, <span class="citation-location">{% if paper.series %}{{ paper.series }} {% endif %}{{ paper.volume }}{% if paper.issue %}({{ paper.issue }}){% endif %}{% if paper.pages %}: {{ paper.pages }}{% elsif paper.article_number %}: {{ paper.article_number }}{% endif %}</span>{% endif %}, {{ paper.year }}{% if paper.status %}, {{ paper.status }}{% endif %}.</p>
+    <p class="pub-venue"><em>{{ paper.venue }}{% if paper.acronym %} ({{ paper.acronym }}){% endif %}{% if paper.type == 'preprint' and paper.arxiv and paper.arxiv != '' %} {{ paper.arxiv }}{% endif %}</em>{% if paper.volume %}, <span class="citation-location">{% if paper.series %}{{ paper.series }} {% endif %}{{ paper.volume }}{% if paper.issue %}({{ paper.issue }}){% endif %}{% if paper.pages %}: {{ paper.pages }}{% elsif paper.article_number %}: {{ paper.article_number }}{% endif %}</span>{% endif %}, {{ paper.year }}{% if paper.status %}, {{ paper.status }}{% endif %}.</p>
 
     <div class="pub-actions" aria-label="Resources for {{ paper_title | escape }}">
       {% for link in paper.links %}
