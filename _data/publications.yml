@@ -31,17 +31,18 @@
       url: "https://huggingface.co/collections/trxcc2002/sre-deal"
 
 - id: hats-metabbo
-  citekey: tan2026principled
+  citekey: tan2027principled
   title: "Principled Data Generation for MetaBBO via Active Task Selection"
   bib_protected_terms: ["MetaBBO"]
   authors: ["Rong-Xi Tan", "Jia-Ting Li", "Ming Chen", "Ke Xue", "Chao Qian"]
-  type: preprint
-  venue: "arXiv preprint"
+  type: conference
+  venue: "Proceedings of the 15th International Conference on Learning Representations"
+  acronym: ICLR
   arxiv: "2611.36019"
-  year: 2026
-  featured: false
+  year: 2027
+  featured: true
   topics: ["optimization"]
-  badge: "arXiv"
+  badge: "ICLR"
   image: "/images/publications/hats-metabbo.png"
   image_alt: "Utility-aware data generation framework for MetaBBO and the bi-level Hierarchical Active Task Selection (HATS) curriculum."
   image_width: 1330
@@ -52,17 +53,18 @@
       url: "https://arxiv.org/abs/2611.36019"
 
 - id: agentic-bbo-bench
-  citekey: chen2026closer
+  citekey: chen2027closer
   title: "A Closer Look at Agentic BBO: Benchmarking LLM Agents for Black-Box Optimization"
   bib_protected_terms: ["BBO", "LLM"]
   authors: ["Ming Chen", "Rong-Xi Tan", "Ke Xue", "Yu-Jie Zhou", "Taiye Lu", "Zhi-Xuan Gao", "Peng Xie", "Zijun Shen", "Chen Lu", "Haopu Shang", "Chao Qian"]
-  type: preprint
-  venue: "arXiv preprint"
+  type: conference
+  venue: "Proceedings of the 15th International Conference on Learning Representations"
+  acronym: ICLR
   arxiv: "2610.12183"
-  year: 2026
+  year: 2027
   featured: false
   topics: ["agents", "optimization"]
-  badge: "arXiv"
+  badge: "ICLR"
   image: "/images/publications/agentic-bbo-bench.png"
   image_alt: "Traditional Bayesian optimization follows a fixed loop; Agentic BBO uses an LLM agent to analyze task information and history, plan, and use tools before proposing candidates."
   image_width: 1191
@@ -173,18 +175,19 @@
       url: "https://arxiv.org/abs/2609.34281"
 
 - id: critic-learning
-  citekey: li2026rethinking
-  title: "Rethinking Critic Learning in PPO: Understanding and Mitigating Value Flattening"
-  bib_protected_terms: ["PPO"]
-  authors: ["Yizhuo Li", "Jianhao Yan", "Yun Luo", "Zhi Wang", "Futing Wang", "Rong-Xi Tan", "Kanghui Tian", "Ganqu Cui", "Ning Ding", "Peilin Zhao", "Yafu Li", "Yu Cheng"]
+  citekey: li2027understanding
+  title: "Understanding and Mitigating Value Flattening in PPO Critics for LLM Reasoning"
+  bib_protected_terms: ["PPO", "LLM"]
+  authors: ["Yizhuo Li", "Jianhao Yan", "Yun Luo", "Zhi Wang", "Futing Wang", "Rong-Xi Tan", "Kanghui Tian", "Gangqu Cui", "Ning Ding", "Peilin Zhao", "Yafu Li", "Yu Cheng"]
   equal_contributors: 2
-  type: preprint
-  venue: "arXiv preprint"
+  type: conference
+  venue: "Proceedings of the 15th International Conference on Learning Representations"
+  acronym: ICLR
   arxiv: "2609.18708"
-  year: 2026
+  year: 2027
   featured: false
   topics: ["agents"]
-  badge: "arXiv"
+  badge: "ICLR"
   image: "/images/publications/critic-learning.png"
   image_alt: "Value Flattening across training steps comparing Monte Carlo values against PPO critic predictions on DAPO-Math-17k."
   image_width: 1200
